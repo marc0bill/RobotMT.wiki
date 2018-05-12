@@ -12,8 +12,8 @@ On préfère employer une approche différente par le bus CAN.
 l’installation de système Bus CAN permet la réduction de la quantité de câblage et de tous ses coûts inhérents (matériaux et main d’œuvre).
 
 ### Robustesse:
-1- Le bus CAN permet de détecter un dysfonctionnement dans un node et l'isoler si l'erreur continue à se produire afin de ne pas perturber le fonctionnement globale du système.
-2- Le bus CAN transmet et reçoit les données par une paire différentielle, ce qui permet d'assurer une immunité grande aux interférences électromagnétiques(cf. [Support_Physique_de_Tranmission](#support_physique_de_tranmission)).
+1.  Le bus CAN permet de détecter un dysfonctionnement dans un node et l'isoler si l'erreur continue à se produire afin de ne pas perturber le fonctionnement globale du système.
+2. Le bus CAN transmet et reçoit les données par une paire différentielle, ce qui permet d'assurer une immunité grande aux interférences électromagnétiques(cf. [Support_Physique_de_Tranmission](#support_physique_de_tranmission)).
 
 ### Flexibilité:
 On peut facilement ajouter un node. Il suffit simplement de configurer le CAN module de ce node pour qu'il intègre le système global. c'est facile aussi de supprimer un node du système.
