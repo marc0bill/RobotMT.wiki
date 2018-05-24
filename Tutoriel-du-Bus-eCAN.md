@@ -1,4 +1,4 @@
-# BUS CAN (Controller Area Network) 
+# Partie CAN (Controller Area Network)
 
 ## Comment envoyer plusieurs messages avec différentes sources vers une unite mere (qu'on appelera par la suite node 1)?
 
@@ -13,5 +13,6 @@ Tous les messages passent dans un seul bus commun pour toutes les UCEs, et chaqu
 Dans ce type de communication toutes les UCE ou nodes ont le droit à transmettre des message sur le bus. c'est pourquoi il est indispensable de mettre en place un système des priorités. En effet, la priorité d'un node à transmettre un message sur le bus est déterminé par l'identifiant de ce message (cf. [Data_Frame](#data_frame) et [Arbitrage](#arbitrage) et gestion des priorités ).
 
 ## Comment changer le contenu du message que l'on souhaite envoyer vers la carte mere? 
+# Partie UART
 ## Comment choisir le baud rate des message a envoyer en UART?
 ## Comment augmenter le nombre de mot par message en UART?
