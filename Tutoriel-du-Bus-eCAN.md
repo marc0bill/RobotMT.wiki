@@ -18,3 +18,4 @@ Dans ce type de communication toutes les UCE ou nodes ont le droit à transmettr
 # Partie UART
 ## Comment choisir le baud rate des message a envoyer en UART?
 ## Comment augmenter le nombre de mot par message en UART?
+# Exemple avec une carte mere écoutant 3 messages de 3 sources differentes 
