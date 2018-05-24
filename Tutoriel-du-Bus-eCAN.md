@@ -1,3 +1,5 @@
+Ce Wiki s'adresse directement a tout les futurs utilisateurs de la programmation du bus eCAN. Ce tutoriel permet ainsi d'ajouter des messages provenant d'une node N quelconque et de lui attribuer une adresse souhaiter dans la carte mere (node 1)
+
 # Partie CAN (Controller Area Network)
 
 ## Comment envoyer plusieurs messages avec différentes sources vers une unite mere (qu'on appelera par la suite node 1)?
