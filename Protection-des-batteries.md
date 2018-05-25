@@ -1,0 +1,3 @@
+## Monitorer la tension aux bornes des deux batteries LiPo
+
+Le but de ce projet est de gérer la tension fournie par les des deux batteries LiPo (Lithium Polymère) du robot. Ce robot possède 2 batteries LiPo censées fournir chacune 11,1 V. Nous devons monitorer la tension aux bornes des deux batteries, c’est-à-dire relever la tension de chaque cellule des batteries (il y a 3 cellules par batterie). Pour cela nous utilisons un microcontrôleur dsPIC33 pour qu'il fasse la conversion analogique / numérique.La tension nominale d'une cellule est de 3,7V et la plage de fonctionnement de chaque cellule se situe entre 2,5V et 4,2V sous peine d’être détruite. Il nous a donc fallu réduire les tensions d'entrées des cellules aux entrées analogiques du microcontrôleur.
