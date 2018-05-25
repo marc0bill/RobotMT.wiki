@@ -1,4 +1,4 @@
-Ce Wiki s'adresse directement a tout les futurs utilisateurs de la programmation du bus eCAN. Ce tutoriel permet ainsi d'ajouter des messages provenant d'une node N quelconque et de lui attribuer une adresse souhaiter dans la carte mere (node 1)
+Ce Wiki s'adresse directement a tout les futurs utilisateurs de la programmation du bus eCAN. Ce tutoriel permet ainsi d'ajouter des messages provenant d'une node N quelconque et de lui attribuer une adresse souhaitée dans la carte mere (node 1). En complement avec la datasheet du Pic18F2331, ce tutoriel vous permettra de mieux commencer votre projet sur le Bus eCAN. Bonne lecture.
 
 # Partie CAN (Controller Area Network)
 
@@ -46,23 +46,30 @@ Attention a bien mettre TXSID3 et TXEID3 aux memes adresses respectives de SID3 
 
 ![capture d ecran 2018-05-25 a 23 52 23](https://user-images.githubusercontent.com/37216602/40567697-bc425aea-6076-11e8-82e0-745f1a97b4ce.png)
 
-3) Puis on recopie le code suivant et on choisit le contenu du message comme explique précédemment 
+3) Puis on recopie le code suivant et on choisit le contenu du message comme expliqué précédemment 
 
 
 ![capture d ecran 2018-05-26 a 00 16 50](https://user-images.githubusercontent.com/37216602/40568329-43538a56-607a-11e8-8790-b7ea35efb5ec.png)
 
 4) Enfin on paramètre les filtres et on autorise les filtres en question en allant dans Ecan1drv.c fonction ECAN1RxFiltersConfig
 
-On ajoute d'abord un CiRXFnSID et C1RXFnEID (avec n entre 1 et 15) pour la node 3 comme dans le style des autres nodes qui parlent. Ces deux lignes de codes permettent de parametrer les Registres d'identification standard du filtre d'acceptation 
+On ajoute d'abord un CiRXFnSID et C1RXFnEID (avec n entre 1 et 15) pour la node 3 (8 dans notre cas) comme dans le style des autres nodes qui parlent. Ces deux lignes de codes permettent de parametrer les Registres d'identification standard du filtre d'acceptation 
 
 ![capture d ecran 2018-05-26 a 00 36 11](https://user-images.githubusercontent.com/37216602/40568769-dd87b8ca-607c-11e8-922a-9adf2e05aea2.png)
 
-Puis C1FMSKSEL2bits.F8MSK = 0x0;
+Puis on paramètre le registre de selection du masque pour le filtre n (8 dans notre cas) et on lui attribue le mask 0 (car c'est le seul qui est deja paramétré dans le code quelques lignes au dessus) :
+ C1FMSKSEL2bits.F8MSK = 0x0;
+
+Toujours pour le filtre n(8 dans notre cas) il faut configurer le RXbuffer qui recevra le filtre (on choisira le RXbuffer1 => 0x1):
 C1BUFPNT3bits.F8BP = 0x1;
+
+Enfin, comme vu précédemment, il ne faut pas oublier les filtres que l'on veut activer. On souhaite activer les filtres 0,4 et 8 donc on a:
 C1FEN1 = 0x111;
 
+Voici le code final après ajout de ces lignes de code:
 
 ![capture d ecran 2018-05-25 a 23 57 45](https://user-images.githubusercontent.com/37216602/40567856-83f543c2-6077-11e8-84bb-a17ae0befa3f.png)
+
 # Partie UART
 ## Comment choisir le baud rate des message a envoyer en UART?
 ## Comment augmenter le nombre de mot par message en UART?
