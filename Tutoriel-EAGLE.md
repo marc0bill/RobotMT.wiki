@@ -6,6 +6,7 @@ Tu souhaites ajouter un composant dans le projet, mais tu ne sais pas comment fa
 * La librairie d'Eagle : http://eagle.autodesk.com/eagle/libraries
 * Github : https://github.com
 * Google
+
 Si tu as trouvé une librairie qui contient ton composant télécharge la et place la à côté de ton fichier .sch! Il faut ensuite que tu l'active dans le Control Panel(cf tuto1 + remarque). Toujours dans le Control Panel tu cherches ce qui t'intéresse (le package, symbol, ou device : si tu ne sais pas ce que c'est regarde les tuto1,2,3) puis tu fais un clique droit et tu l'ajoute à notre librairie Robot_MT. Tu pourras ensuite supprimer la librairie que tu viens de télécharger. Garde en mémoire qu'on travaillera toujours avec une seule librairie (Robot_MT).
 
 Si tu n'a pas trouvé de librairie ne t'acharne pas à trouver une solution toute faite, tu vas voir qu'il n'est pas si difficile de créer son propre composant.
