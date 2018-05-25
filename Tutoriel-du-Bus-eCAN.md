@@ -4,8 +4,8 @@ Ce Wiki s'adresse directement a tout les futurs utilisateurs de la programmation
 
 ## Comment envoyer plusieurs messages avec différentes sources vers une unite mere (qu'on appelera par la suite node 1)?
 
-Il existe dans le robot MT plusieurs UCEs (unité de commande électronique ), chaque UCE doit avoir la possibilité de communiquer avec les autres UCE tout en limitant les connectique. l'approche point-à-point est pratiquement impossible à cause de l'immense quantité de câblage à installer. En effet, l'installation d'un réseau de câblage pour pour un système qui possède 70 UCEs comme les voitures d'aujourd'hui va poser des problèmes de coût (en masse matériaux, maintenance) et aussi des problèmes des CEM.
-On préfère employer une approche différente par le bus CAN.
+Pour envoyer plusieurs messages avec différentes sources vers une unite mere, il suffit de connaitre le nombre de messages que l'on souhaite envoyer.
+
 
 ## Comment filtrer les messages que l'on veut écouter de ceux que l'on ne souhaite pas écouter ?
 
