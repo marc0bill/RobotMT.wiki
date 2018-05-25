@@ -111,7 +111,7 @@ On souhaite écouter les messages dont l'identifient a une valeur entre  0h00001
 ### Exemple 4
 
 On souhaite écouter tous les messages.
-- Fltre registre = 0h0.
+- Filtre registre = 0h0.
 - Masque registre = 0h0.
 
 
