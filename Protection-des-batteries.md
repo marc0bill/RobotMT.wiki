@@ -44,8 +44,15 @@ La fréquence de conversion peut atteindre 1.1 Msps avec 32 entrées analogiques
 * Explication du cheminement de pensée pour protéger les entrées analogiques du dsPIC qui n'acceptent que 3,3V...
 
 ## Multi-Channel
-
+   Dans un premier temps, on peut faire l’acquisition de la tension fournie par les batteries sur l’entrée analogique AN0 et faire la conversion analogique-numérique d’une manière permanente. Afin de ne pas décharger les batteries, il faut penser à faire la conversion chaque intervalle de temps d’une manière régulière. Pour ceci un Timer3 a été configuré pour trigger l’ADC.
+   En suite, afin de contrôler l’équilibre de tension entre les 6 cellules et par conséquent optimiser la durée de vie, mais aussi pour des questions de sécurité, car un déséquilibre peut entrainer la surcharge d'un élément. Il y a là un vrai danger: dégazage d'hydrogène et risque d'inflammation spontané!
+Donc il faut faire l’acquisition de la tension aux bords de chaque cellule des batteries. A l’aide du dspic33f en configurant un seul channel CH0, on peut convertir la tension sur AN0 jusqu’à AN5 et récupérer les valeurs à partir de l’ISR de l’ADC sous forme d’un tableau. Ceci est pour pouvoir déterminer exactement laquelle des cellules est déséquilibrée et cause l'anomalie. 
 
 ## Power Management
+	La contrainte imposée par l’acquisition des tensions fournie par les batteries chaque intervalle de temps est la consommation de puissance et par conséquent le déchargement des batteries. Comme solution on peut envisager des modes de fonctionnement Low Power. A l’aide d’un Watchdog Timer (WDT) on peut diminuer la fréquence de conversion et prolonger l’intervalle de temps où l’ADC est off. 
 
-## Comment envoyer un signal d'alerte à l'unité mère en utilisant le bus ECAN ?
+( ajouter ADC conversion in Sleep mode  low power)
+
+## Protection des batteries Lipo
+Comment envoyer un signal d'alerte à l'unité mère en utilisant le bus ECAN ?
+	Pour pouvoir protéger les batteries Lipo, on envoie les informations des tensions sur le bus eCAN du robot ainsi qu’un signal d’alerte d’un disfonctionnement ...
