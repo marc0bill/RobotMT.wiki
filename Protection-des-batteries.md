@@ -33,13 +33,19 @@ Ainsi nous avons choisi le relais T9GV1L14-5 de chez TE CONNECTIVITY car il rép
 
 
 ## Le CAN du dsPIC33F
-* SAR...
-* Réduire les tensions d'entrées des cellules aux entrées analogiques du microcontrôleur...
+   Le Convertisseur Analogique-Numérique du dsPic33f est de type SAR (Successive
+Approximation). Le module ADC peut fonctionner dans deux modes : 
+•	Mode 10-bit qui nous permet d’utiliser les 4-channel
+•	Mode 12-bit  qui nous permet d’utiliser un seul channel ( single-channel ADC)
+La fréquence de conversion peut atteindre 1.1 Msps avec 32 entrées analogiques( AN0-AN31) dont on utilisera que 6 entrées (AN0-AN5) pour pouvoir monitorer la tension aux bornes de chaque cellule des batteries Lipo.
+   Pour un fonctionnement optimal, la conversion analogique numérique du module ADC du dspic33f a plusieurs « trigger source »  dont on configure le Timer 3 pour contrôler la conversion avec une période définit par le timer3. Pour les dispositifs sans DMA, le module ADC est connecté à un buffer de 16 bits (ADCxBUF0) où on récupère la valeur convertie.
+   L’acquisition de la tension fournie par les batteries (idéalement de chaque cellule des batteries) se fait sur les entrées analogiques du dspic33f (AN0-AN5). Mais vu que la tension maximale qui peut être acceptée par le dspic33f est de 3.3 V, il faut donc réduire cette la tension acquise. Pour cela on peut mettre en place soit un simple pont diviseur, soit un amplificateur opérationnel.   
+
 * Explication du cheminement de pensée pour protéger les entrées analogiques du dsPIC qui n'acceptent que 3,3V...
+
+## Multi-Channel
 
 
 ## Power Management
-
-## Multi-Channel
 
 ## Comment envoyer un signal d'alerte à l'unité mère en utilisant le bus ECAN ?
