@@ -46,11 +46,10 @@ le gestionnaire du protocole (MCP2515 de Microchip) transforme les les niveau lo
 - bit(TX/RX)= 0 <=> CANH - CANL = 2V. Dominant
 - bit(TX/RX)= 1 <=> CANH - CANL = 0V. Récessif.
 
-<img width="416" alt="screen shot 2018-05-25 at 04 56 14" src="https://user-images.githubusercontent.com/37216758/40523876-fd578ff4-5fd7-11e8-98ec-68bf19debaf3.png">
 
 
 <p align="center">
-  <img width="598" height="403" src="">
+  <img width="600" height="300" alt="screen shot 2018-05-25 at 04 56 14" src="https://user-images.githubusercontent.com/37216758/40523876-fd578ff4-5fd7-11e8-98ec-68bf19debaf3.png">
 </p>
 
 
