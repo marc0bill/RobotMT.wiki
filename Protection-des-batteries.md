@@ -1,4 +1,4 @@
-## Les batteries Lipo
+## Les batteries LiPo
 
 Le robot MT utilise des batteries LiPo (Lithium Polymère).
 
@@ -17,12 +17,16 @@ Cela signifie que les batteries contiennent chacune 3 cellules en série. Nous a
 ## Monitorer la tension aux bornes de chaque cellule des deux batteries
 
 Le but de ce projet est de gérer la tension fournie par les des deux batteries LiPo (Lithium Polymère) du robot. 
-Nous devons faire en sorte que les cellules des batteries restent dans une plage de fonctionnement que nous nous sommes fixé allant de 3V à 4V. Pour cela nous utilisons un microcontrôleur dsPIC33F pour qu'il fasse la conversion analogique / numérique. 
-Si la valeur convertie est en dehors de la plage de fonctionnement on envoie ....
-Il nous a donc fallu réduire les tensions d'entrées des cellules aux entrées analogiques du microcontrôleur.
+Nous devons faire en sorte que les cellules des batteries restent dans une plage de fonctionnement que nous nous sommes fixé allant de 3V à 4V. Pour cela nous utilisons un microcontrôleur dsPIC33F pour qu'il fasse la conversion analogique / numérique puis qu'il compare la valeur convertie à notre plage de fonctionnement. Si la valeur convertie est en dehors de la plage de fonctionnement on coupe tout le circuit sauf la partie qui alimente le dsPIC. C'est à dire que l'on continue d'alimenter le régulateur de tension LM2596 qui consommera au maximum 682mA. De plus, on prévient l'utilisateur du robot qu'il y une défaillance grâce à un signal lumineux rouge.
+
+## Relais de protection
+
 
 
 ## Le CAN du dsPIC33F
+* SAR...
+* Réduire les tensions d'entrées des cellules aux entrées analogiques du microcontrôleur...
+* Explication du cheminement de pensée pour protéger les entrées analogiques du dsPIC qui n'acceptent que 3,3V...
 
 
 ## Power Management
