@@ -40,5 +40,6 @@ Ainsi nous avons choisi le relais T9GV1L14-5 de chez TE CONNECTIVITY car il rép
 
 ## Power Management
 
+## Multi-Channel
 
 ## Comment envoyer un signal d'alerte à l'unité mère en utilisant le bus ECAN ?
