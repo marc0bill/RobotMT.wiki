@@ -17,4 +17,6 @@ Le fait de placer le microcontrôleur directement sur la carte d'alimentation no
 
 Le relais que nous avons décidé de mettre est « normalement ouvert », c’est-à-dire que lorsqu’il n’est pas alimenté il est ouvert. Nous avons fait ce choix car dans le cas d’une anomalie, le microcontrôleur coupe l’alimentation du relais ce qui coupe aussi l’alimentation de toutes les autres lignes, ce qui nous permet de ne pas consommer d’énergie pour maintenir le relais ouvert.
 
-Le design de cette carte est d'abord réalisé sur le logiciel Eagle avant d'être usinée.
+### Design de la carte sous Eagle
+
+Le design de cette carte est d'abord réalisé sur le logiciel Eagle 9.0.0 avant d'être usinée.
