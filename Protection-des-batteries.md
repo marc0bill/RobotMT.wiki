@@ -49,9 +49,9 @@ L’acquisition de la tension fournie par les batteries (idéalement de chaque c
 
 ### Hardware
 
-Les entrées analogiques du dsPIC33F acceptent une tension maximale de 3,3V. Il existe deux solutions pour relever la tension de chaque cellules : 
-* Relever la tension aux bornes de chaque cellule
-* Relever la tension entre la borne + de chaque cellule et le ground
+Les entrées analogiques du dsPIC33F acceptent une tension maximale de 3,3V. Il existe deux solutions pour relever la tension de chaque cellules des batteries : 
+* Relever la tension aux bornes de chaque cellule => AOP
+* Relever la tension entre la borne + de chaque cellule et le ground => Pont diviseur
 
 Explication du cheminement de pensée pour protéger les entrées analogiques du dsPIC qui n'acceptent que 3,3V...
 
