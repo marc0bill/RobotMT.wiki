@@ -28,4 +28,4 @@ Il nous a donc fallu réduire les tensions d'entrées des cellules aux entrées 
 ## Power Management
 
 
-##Comment envoyer un signal d'alerte à l'unité mère en utilisant le bus ECAN ?
+## Comment envoyer un signal d'alerte à l'unité mère en utilisant le bus ECAN ?
