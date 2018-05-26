@@ -1,4 +1,4 @@
-## Les batteries LiPo
+# Les batteries LiPo
 
 Le robot MT utilise des batteries LiPo (Lithium Polymère).
 
@@ -14,12 +14,12 @@ Cela signifie que les batteries contiennent chacune 3 cellules en série. Nous a
 * Tension de destruction basse d'une cellule : 2,5V
 
 
-## Monitorer la tension aux bornes de chaque cellule des deux batteries
+# Monitorer la tension aux bornes de chaque cellule des deux batteries
 
 Le but de ce projet est de gérer la tension fournie par les des deux batteries LiPo (Lithium Polymère) du robot. 
 Nous devons faire en sorte que les cellules des batteries restent dans une plage de fonctionnement que nous nous sommes fixé allant de 3V à 4V. Pour cela nous utilisons un microcontrôleur dsPIC33F pour qu'il fasse la conversion analogique / numérique puis qu'il compare la valeur convertie à notre plage de fonctionnement. Si la valeur convertie est en dehors de la plage de fonctionnement on coupe tout le circuit sauf la partie qui alimente le dsPIC. C'est à dire que l'on continue d'alimenter le régulateur de tension LM2596 qui consommera au maximum 682mA. De plus, on prévient l'utilisateur du robot qu'il y une défaillance grâce à un signal lumineux rouge.
 
-## Relais de protection
+# Relais de protection
 Tous les régulateurs de tension qui n'alimentent pas le dsPIC + la propulsion consomme au maximum 5,942A. Si par sécurité on prend 25% de marge en plus sur cette consommation, on trouve 7,428A. Ainsi le relais doit pouvoir fermer au minimum un courant de 8A (courant de contact). 
 De plus il faut choisir la configuration des contacts du relais. Nous sommes parti sur du SPST-NO. Cela signifie Single Pole Single Throw - Normally Open. C'est la configuration la plus simple et celle qui nous convient le mieux : c'est un simple interrupteur ON/OFF qui est normalement ouvert. Nous avons choisi de le prendre normalement ouvert car lorsqu'il y a une défaillance batterie cela permet de ne pas consommer en plus dans la bobine du relais.
 Enfin il faut choisir la tension d'alimentation de la bobine du relais. Ici nous avons choisi une tension d'alimentation de 5V. Nous avons donc tiré une ligne de tension depuis la sortie du régulateur de tension LM2596T qui alimente le dsPIC, controlé par un NMOS dont la grille est reliée à une sortie numérique du dsPIC.
@@ -32,22 +32,32 @@ Ainsi nous avons choisi le relais T9GV1L14-5 de chez TE CONNECTIVITY car il rép
 * Configuration des contacts : SPST-NO
 
 
-## Le CAN du dsPIC33F
+# Le CAN du dsPIC33F
 
 Le Convertisseur Analogique-Numérique du dsPic33f est de type SAR (Successive Approximation).
 
-### Software
+## Software
 
-Le module ADC peut fonctionner dans deux modes : 
+### Single Channel
 
-* Mode 10-bit qui nous permet d’utiliser les 4-channel
-* Mode 12-bit  qui nous permet d’utiliser un seul channel ( single-channel ADC)
+=> Mode 12-bit  qui nous permet d’utiliser un seul channel ( single-channel ADC)
 La fréquence de conversion peut atteindre 1.1 Msps avec 32 entrées analogiques( AN0-AN31) dont on utilisera que 6 entrées (AN0-AN5) pour pouvoir monitorer la tension aux bornes de chaque cellule des batteries LiPo.
 Pour un fonctionnement optimal, la conversion analogique numérique du module ADC du dsPIC33F a plusieurs « trigger source »  dont on configure le Timer 3 pour contrôler la conversion avec une période définit par le timer3. Pour les dispositifs sans DMA, le module ADC est connecté à un buffer de 16 bits (ADCxBUF0) où on récupère la valeur convertie.
 L’acquisition de la tension fournie par les batteries (idéalement de chaque cellule des batteries) se fait sur les entrées analogiques du dsPIC33F (AN0-AN5). Mais vu que la tension maximale qui peut être acceptée par le dspic33f est de 3.3 V, il faut donc réduire cette la tension acquise. Pour cela on peut mettre en place soit un simple pont diviseur, soit un amplificateur opérationnel.   
 
+### Multi Channel
+=>Mode 10-bit qui nous permet d’utiliser les 4-channel
+Dans un premier temps, on peut faire l’acquisition de la tension fournie par les batteries sur l’entrée analogique AN0 et faire la conversion analogique-numérique d’une manière permanente. Afin de ne pas décharger les batteries, il faut penser à faire la conversion chaque intervalle de temps d’une manière régulière. Pour ceci un Timer3 a été configuré pour trigger l’ADC.
+Ensuite, afin de contrôler l’équilibre de tension entre les 6 cellules et par conséquent optimiser la durée de vie, mais aussi pour des questions de sécurité, car un déséquilibre peut entrainer la surcharge d'un élément. Il y a là un vrai danger: dégazage d'hydrogène et risque d'inflammation spontané!
+Donc il faut faire l’acquisition de la tension aux bords de chaque cellule des batteries. A l’aide du dspic33f en configurant un seul channel CH0, on peut convertir la tension sur AN0 jusqu’à AN5 et récupérer les valeurs à partir de l’ISR de l’ADC sous forme d’un tableau. Ceci est pour pouvoir déterminer exactement laquelle des cellules est déséquilibrée et cause l'anomalie. 
 
-### Hardware
+###Power management
+La contrainte imposée par l’acquisition des tensions fournie par les batteries chaque intervalle de temps est la consommation de puissance et par conséquent le déchargement des batteries. Comme solution on peut envisager des modes de fonctionnement Low Power. A l’aide d’un Watchdog Timer (WDT) on peut diminuer la fréquence de conversion et prolonger l’intervalle de temps où l’ADC est off. 
+
+( ajouter ADC conversion in Sleep mode  low power)
+
+
+## Hardware
 
 Les entrées analogiques du dsPIC33F acceptent une tension maximale de 3,3V. Il existe deux solutions pour relever la tension de chaque cellules des batteries : 
 * Relever la tension aux bornes de chaque cellule => AOP
@@ -55,16 +65,7 @@ Les entrées analogiques du dsPIC33F acceptent une tension maximale de 3,3V. Il 
 
 Explication du cheminement de pensée pour protéger les entrées analogiques du dsPIC qui n'acceptent que 3,3V...
 
-## Multi-Channel
-   Dans un premier temps, on peut faire l’acquisition de la tension fournie par les batteries sur l’entrée analogique AN0 et faire la conversion analogique-numérique d’une manière permanente. Afin de ne pas décharger les batteries, il faut penser à faire la conversion chaque intervalle de temps d’une manière régulière. Pour ceci un Timer3 a été configuré pour trigger l’ADC.
-   En suite, afin de contrôler l’équilibre de tension entre les 6 cellules et par conséquent optimiser la durée de vie, mais aussi pour des questions de sécurité, car un déséquilibre peut entrainer la surcharge d'un élément. Il y a là un vrai danger: dégazage d'hydrogène et risque d'inflammation spontané!
-Donc il faut faire l’acquisition de la tension aux bords de chaque cellule des batteries. A l’aide du dspic33f en configurant un seul channel CH0, on peut convertir la tension sur AN0 jusqu’à AN5 et récupérer les valeurs à partir de l’ISR de l’ADC sous forme d’un tableau. Ceci est pour pouvoir déterminer exactement laquelle des cellules est déséquilibrée et cause l'anomalie. 
 
-## Power Management
-   La contrainte imposée par l’acquisition des tensions fournie par les batteries chaque intervalle de temps est la consommation de puissance et par conséquent le déchargement des batteries. Comme solution on peut envisager des modes de fonctionnement Low Power. A l’aide d’un Watchdog Timer (WDT) on peut diminuer la fréquence de conversion et prolonger l’intervalle de temps où l’ADC est off. 
-
-( ajouter ADC conversion in Sleep mode  low power)
-
-## Protection des batteries Lipo
+# Communication avec unité mère
 Comment envoyer un signal d'alerte à l'unité mère en utilisant le bus ECAN ?
-	Pour pouvoir protéger les batteries Lipo, on envoie les informations des tensions sur le bus eCAN du robot ainsi qu’un signal d’alerte d’un disfonctionnement ...
+Pour pouvoir protéger les batteries Lipo, on envoie les informations des tensions sur le bus eCAN du robot ainsi qu’un signal d’alerte d’un disfonctionnement ...
