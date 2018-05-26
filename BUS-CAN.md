@@ -21,13 +21,13 @@ l’installation de système Bus CAN permet la réduction de la quantité de câ
 On peut facilement ajouter un node. Il suffit simplement de configurer le CAN module de ce node pour qu'il intègre le système global. Il est facile aussi de supprimer un node du système.
 
 ### - Praticité:
-Chaque node a un son propre niveau de priorité définie dans son firmware.la transmission des message sur le bus se fait par l'ordre de priorité.
+Chaque node a un son propre niveau de priorité définie dans son firmware. La transmission des message sur le bus se fait par l'ordre de priorité.
 exempla: Deux nodes dans le systèmes commence la transmission à la même instant, la node avec le niveau de priorité haut continue sa transmission. Ensuite, la deuxième node envoie son message dés que le bus est libre de nouveau. 
  
 
 ## BUS CAN principe
 Tous les messages passent dans un seul bus commun pour toutes les UCEs, et chaque UCE décide ensuite quels seront les messages à écouter et les messages à négliger (utilisation des [Filtres_Masques](#filtres_masques)).
-Dans ce type de communication toutes les UCE ou nodes ont le droit à transmettre des message sur le bus. c'est pourquoi il est indispensable de mettre en place un système des priorités. En effet, la priorité d'un node à transmettre un message sur le bus est déterminé par l'identifiant de ce message (cf. [Data_Frame](#data_frame) et [Arbitrage](#arbitrage) et gestion des priorités ).
+Dans ce type de communication toutes les UCE ou nodes ont le droit à transmettre des message sur le bus. c'est pourquoi il est indispensable de mettre en place un système des priorités. En effet, la priorité d'un node à transmettre un message sur le bus est déterminé par l'identifiant de ce message (cf. [Data_Frame](#data_frame) et [Arbitrage](#arbitrage)).
 
 ## Couche_Physique
 La transmission des données est effectuée sur une paire filaire différentielle. La ligne est donc constituée de deux fils :
