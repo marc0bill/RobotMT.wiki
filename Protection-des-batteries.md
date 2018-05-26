@@ -34,7 +34,7 @@ Ainsi nous avons choisi le relais T9GV1L14-5 de chez TE CONNECTIVITY car il rép
 
 # Le CAN du dsPIC33F
 
-Le Convertisseur Analogique-Numérique du dsPic33f est de type SAR (Successive Approximation).
+Le Convertisseur Analogique-Numérique du dsPic33f est de type SAR (Successive Approximation Register).
 
 ## Software
 
