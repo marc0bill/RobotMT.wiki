@@ -20,7 +20,7 @@ Le fait de placer le microcontrôleur directement sur la carte d'alimentation no
 Le relais que nous avons décidé de mettre est « normalement ouvert », c’est-à-dire que lorsqu’il n’est pas alimenté il est ouvert. Nous avons fait ce choix car dans le cas d’une anomalie, le microcontrôleur coupe l’alimentation du relais ce qui coupe aussi l’alimentation de toutes les autres lignes, ce qui nous permet de ne pas consommer d’énergie pour maintenir le relais ouvert.
 
 ### Choix des bobines
-Pour nos régulateurs de tension nous avons choisi des bobines sous formes de tore. Leur principal avantage c'est qu'elle contiennent les lignes de champ électromagnétique et donc nous n'avons ni besoin de créer de plan de masse dédié ni de les positionner de façon orthogonale entre elles. 
+Pour nos régulateurs de tension nous avons choisi des bobines sous formes de tore. Leur principal avantage c'est qu'elle contiennent les lignes de champ électromagnétique et donc nous n'avons ni besoin de créer de plan de masse dédié ni de les positionner de façon orthogonale entre elles. Ainsi nous pouvons les placer côte à côte et optimiser considérablement l'espace sur notre carte.
 
 ### Design de la carte sous Eagle
 
