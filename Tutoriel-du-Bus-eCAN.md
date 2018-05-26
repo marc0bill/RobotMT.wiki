@@ -70,6 +70,32 @@ Voici le code final après ajout de ces lignes de code:
 
 ![capture d ecran 2018-05-25 a 23 57 45](https://user-images.githubusercontent.com/37216602/40567856-83f543c2-6077-11e8-84bb-a17ae0befa3f.png)
 
+Voici un exemple d'affichage des messages sur la carte mere (envoie avec eCAN puis UART):
+
+![33663044_1942924969075780_9003994783936413696_n](https://user-images.githubusercontent.com/37216602/40569704-2b925c58-6084-11e8-8a64-56c5a3ecf920.png)
+Description:
+![capture d ecran 2018-05-26 a 01 53 15](https://user-images.githubusercontent.com/37216602/40570110-b505e092-6087-11e8-91a2-fe648af54c36.png)
+
+Comme on peut observer sur ce code, nous affichons le message sur 7 Bytes:
+
+1. Un décalage du TXSID propre a chaque message provenant des nodes qui constitue l'identifiant du message (583. pour une node comprenant un capteur d'ultrason, 519. pour notre node 3 qui affiche une constante 3 et 579. pour une node comprenant un capteur infrarouge)
+2. Un décalage du TXEID propre a chaque message provenant des nodes (nous avons decide de garder le meme) 
+3. La data qui comporte le contenue du message ( 583. envoie une distance en cm. 519. envoie 3 et 579. envoie une distance en mm)
+
+
+Note: Les priorités des messages sont automatiquement gérées (notion d'arbitrage). Je vous invite a lire la partie Bus eCAN pour avoir plus d'information dessus.
+
+
 # Partie UART
-## Comment choisir le baud rate des message a envoyer en UART?
+## Comment choisir le baud rate des messages a envoyer en UART?
+
+Pour augmenter le baud rate des messages a envoyer en UART, il faut aller dans la partie main.c, int main(void)
+et modifier initUART1(57600)
+
+![capture d ecran 2018-05-26 a 01 42 13](https://user-images.githubusercontent.com/37216602/40570170-5a2facd8-6088-11e8-91b8-dc3718ded817.png)
+
 ## Comment augmenter le nombre de mot par message en UART?
+
+La modification se fait en uart.h. Il faut faire attention de bien définir la taille des mots du stringTX qu'on peut envoyer en UART. En effet, si le message que l'on veut envoyer en UART n'est pas complet a l'affichage alors la taille des mots du stringTX n'est pas suffisante
+
+![capture d ecran 2018-05-26 a 01 42 29](https://user-images.githubusercontent.com/37216602/40570182-7a557d94-6088-11e8-96da-930ba3bb2792.png)
