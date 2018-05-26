@@ -3,7 +3,7 @@
 </p>
 
 ## Pourquoi utiliser le bus CAN?
-Il existe dans le robot MT plusieurs UCEs (unité de commande électronique ), chaque UCE doit avoir la possibilité de communiquer avec les autres UCE tout en limitant les connectique. l'approche point-à-point est pratiquement impossible à cause de l'immense quantité de câblage à installer. En effet, l'installation d'un réseau de câblage pour pour un système qui possède 70 UCEs comme les voitures d'aujourd'hui va poser des problèmes de coût (en masse matériaux, maintenance) et aussi des problèmes des CEM.
+Il existe dans le robot MT plusieurs UCEs (unité de commande électronique ), chaque UCE doit avoir la possibilité de communiquer avec les autres UCE tout en limitant les connectique. l'approche point-à-point est pratiquement impossible à cause de l'immense quantité de câblage à installer. En effet, l'installation d'un réseau de câblage pour un système qui possède 70 UCEs comme les voitures d'aujourd'hui va poser des problèmes de coût (en masse matériaux, maintenance) et aussi des problèmes des CEM.
 On préfère employer une approche différente par le bus CAN.
 
 ## Avantages du bus CAN
@@ -56,20 +56,61 @@ le gestionnaire du protocole (MCP2515 de Microchip) transforme les les niveau lo
 
 
 <p align="center">
-  <img width="600" height="300" alt="screen shot 2018-05-25 at 04 56 14" src="https://user-images.githubusercontent.com/37216758/40523876-fd578ff4-5fd7-11e8-98ec-68bf19debaf3.png">
+ <img width="1004" alt="screen shot 2018-05-26 at 16 37 13" src="https://user-images.githubusercontent.com/37216758/40577275-4e5bef68-6103-11e8-97b2-b35513877702.png">
 </p>
 
 ## Data_Frame
-
-
+La trame de données se décompose en spet champs principale:
+- le début de trame SOF (Start Of Frame), 1 bit dominant.
+- le champ d’arbitrage, 12 bits (identificateur).
+- le champ de contrôle, 6 bits (Commandes).
+- le champ de données, 0 à 64 bits(informations).
+- le champ de CRC (Cyclic Redundancy Code), 16 bits (contrôle). - le champ d’acquittement (Acknoledge), 2 bits.
+- le champ de fin de trame EOF (End Of Frame), 7 bits récessifs.
 
 <p align="center">
-	<img width="1054" alt="screen shot 2018-05-25 at 05 59 22" src="https://user-images.githubusercontent.com/37216758/40525586-37349fd8-5fe1-11e8-8c6e-3d0339361d80.png">
+	<img width="1041" alt="screen shot 2018-05-26 at 16 42 12" src="https://user-images.githubusercontent.com/37216758/40577312-cd385e66-6103-11e8-8a6e-a4e772bb9f6e.png">
 </p>
+
 
 <p align="center">
 	<img width="1236" alt="screen shot 2018-05-25 at 06 01 22" src="https://user-images.githubusercontent.com/37216758/40525608-636d60bc-5fe1-11e8-8af6-5bc373ac75fd.png">
 </p>
+
+### SOF (Start Of Frame)
+Commence toujours par 1 bit dominant (bit à 0), la ligne étant précédemment au repos. Ce bit ne sert qu’à synchroniser les horloges internes des récepteurs sur celle de l’émetteur : bit de start.
+
+### Champ d'arbitrage
+Les 29 premiers bits indiquent l’identité du contenu du message, et
+servent également à l’arbitrage (gestion des priorités)
+Le dernier bit (RTR : Remote transmission Request
+bit) permet de coder la nature du message : trame de données (ex : régime moteur) ou trame de requête (demande de T° eau)
+bit à 0 (dominant) : trame de données bit à 1 (récessif) : trame de requête.
+
+### Champ de commande
+ . Le premier bit IDE (Identifier Extention bit) est un bit dominant ou récessif 
+permettant de spécifier s'il s'agit d’une trame standart (ID =11 bit ) ou une trame entendue (ID= 29 bits).
+ ̧ Le deuxième bit est réservé est définit comme dominant.
+ ̧ Les 4 derniers bits de DLC permettent de coder le nombre d’octets du champ de données.
+
+### Champ de données
+ Ce champ contient de 0 à 8 octets de données (64 bits maximaum).
+
+### Champ de contrôle
+Ce champ de vérification des données est composé de 2 parties :
+1. Code de vérification des données transmises sur 15 bits : le récepteur compare son code à celui de l’émetteur ; si différence : pas d’acquittement
+2. Délimiteur de vérification de données : marque la fin de vérification 1 bit toujours à l’état 1 (récessif)
+
+### Champ d’acquittement 
+Ce champ est composé de 2 bits:
+1. Un bit d’acquittement à l’état 0 (dominant) si le calcul du code de vérification des données est correct ; si une erreur : bit laissé à l’état haut (récessif)
+2. Un bit délimiteur d’acquittement, toujours à l’état haut (1) (récessif)
+Pendant la période d’acquittement, l’émetteur laisse la trame libre...ce sont les récepteurs qui complètent la trame.
+
+### Champ d’acquittement 
+Ce champ se décompose d'une suite de 7 bits à l’état 1
+Le codage par Bit Stuffing est désactivé à partir de cet instant
+
 
 ## Arbitrage
 Le problème de l'arbitrage résulte du fonctionnement multimaître. Si deux nodes ou plus tentent d'émettre un message sur un bus libre il faut régler les conflits d'accès. On effectue alors un arbitrage bit à bit (non destructif) tout au long du contenu de l'identificateur. Ce mécanisme garantit qu'il n'y aura ni perte de temps, ni perte d'informations. Dans le cas de deux identificateurs identiques, la trame de données gagne le bus. Lorsqu'un bit récessif est envoyé et qu'un bit dominant est observé sur le bus, l'unité considérée perd l'arbitrage, doit se taire et ne plus envoyer aucun bit. L'arbitrage est qualifié de CSMA/CA (Carrier Sense Multiple Access - Collision Avoidance).
