@@ -1,12 +1,10 @@
-##  La carte d'alimentation
-
-### Ancienne carte d'alimentation (analogique)
+## Ancienne carte d'alimentation (analogique)
 
 Pour pouvoir monitorer la tension des batteries, nous devons créer une carte d’alimentation en s’appuyant sur une carte déjà conçue. Cette carte était composée d'un relais pouvant couper l'alimentation d'une ligne 5V-3A et d'une ligne 22V servant à alimenter les moteurs des roues du robot. Vous trouverez ci-dessous le schéma électrique fait sous Eagle de cette carte d'alimentation
 
 <img width="946" alt="capture d ecran 2018-05-25 a 15 06 07" src="https://user-images.githubusercontent.com/37216929/40562544-ae82fcd0-6061-11e8-81ce-d582c822a5dc.png">
 
-### Réalisation de la nouvelle carte d'alimentation (ajout d'un traitement numérique)
+## Nouvelle carte d'alimentation (ajout d'un traitement numérique)
 
 La nouvelle carte doit intégrer un bouton d’arrêt d’urgence qui déconnecterait les batteries en cas de surchauffe de celles-ci ou d’une tension trop basse. De plus, une anomalie serait signalée par une DEL. Cette carte doit fournir aussi plusieurs lignes d’alimentation : 1 ou 2 lignes 5V-1A, 1 ligne 5V-2,5A, 1 ligne de 12V-5A, 1 ligne 22V et 1 ligne à tension ajustable de 6 à 16V-5A. Afin d'obtenir les valeurs demandées pour chaque ligne, nous nous sommes servis de régulateurs. Ils permettent d'abaisser ou d'augmenter la tension d'entrée qu'ils reçoivent. Pour les lignes de 5V-1A et 5V-2,5A nous avons décidé de faire 2 lignes de 5V-3A. La première alimente le dsPIC33 et la seconde un Raspberry Pi model 3. Ensuite la ligne 12V-5A alimente 3 cerveaux moteurs MX28 (12V-1,5A) du robot. Enfin, la dernière ligne va de 6,25 à 7,5V-5A et sert à alimenter 1 cerveau moteur du robot. Nous n'avons pas pu respecter le cahier des charges pour cette ligne, nous avons donc décidé de choisir le meilleur compromis, 6,25V-7,5V étant la plage de fonctionnement du cerveau moteur connecté à celle-ci. On pourra ultérieurement rajouter des composants électroniques sur cette ligne. La ligne 22V n’a pas de régulateur et sert à alimenter les moteurs des roues. 
 
