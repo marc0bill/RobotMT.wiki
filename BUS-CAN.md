@@ -107,7 +107,7 @@ Ce champ est composé de 2 bits:
 2. Un bit délimiteur d’acquittement, toujours à l’état haut (1) (récessif)
 Pendant la période d’acquittement, l’émetteur laisse la trame libre...ce sont les récepteurs qui complètent la trame.
 
-### Champ d’acquittement 
+### Champ fin de trame 
 Ce champ se décompose d'une suite de 7 bits à l’état 1
 Le codage par Bit Stuffing est désactivé à partir de cet instant
 
