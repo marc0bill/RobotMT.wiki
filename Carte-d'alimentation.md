@@ -19,6 +19,9 @@ Le fait de placer le microcontrôleur directement sur la carte d'alimentation no
 
 Le relais que nous avons décidé de mettre est « normalement ouvert », c’est-à-dire que lorsqu’il n’est pas alimenté il est ouvert. Nous avons fait ce choix car dans le cas d’une anomalie, le microcontrôleur coupe l’alimentation du relais ce qui coupe aussi l’alimentation de toutes les autres lignes, ce qui nous permet de ne pas consommer d’énergie pour maintenir le relais ouvert.
 
+### Choix des bobines
+Pour nos régulateurs de tension nous avons choisi des bobines sous formes de tore. Leur principal avantage c'est qu'elle contiennent les lignes de champ électromagnétique et donc nous n'avons ni besoin de créer de plan de masse dédié ni de les positionner de façon orthogonale entre elles. 
+
 ### Design de la carte sous Eagle
 
 Le design de cette carte est d'abord réalisé sur le logiciel Eagle 9.0.0 avant d'être usinée. Pour réaliser cette carte sous Eagle, nous avons d'abord dû faire ce qu'on appelle le "schematic" de la carte. Ce Schematic correspond au schéma électrique de la carte. Nous avons placé tous nos composants sur le schéma et nous les avons reliés entre eux (grâce à l'icône "net") pour en faire le schéma électrique. Pour trouver les composants ou les créer, se référer à l'onglet "tutoriel Eagle". Une fois le schéma électrique fini, on peut passer au design du circuit imprimé. Pour cela, il faut cliquer sur l'icône "generate/switch to board". Une page s'ouvre sur ce qu'on appelle "le chevelu" comme ci-dessous. 
