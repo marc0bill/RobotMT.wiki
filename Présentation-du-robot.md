@@ -17,11 +17,11 @@ Ce Robot est constitué de nombreux capteurs (Infrarouge, Ultrason). Il a la pos
 Celui-ci envoi un faisceau infrarouge dans une direction bien précise, avec un angle prédéfini, de cette façon il peut connaitre la distance entre l'obstacle et le capteur.
 Il peut capter une distance entre 1 et 5.5 mètres (distance relativement longue), en revanche il peut capter un obstacle que dans une direction précise.
 
-**Capteur Ultrason**
+**Capteur Ultrason sfr 10**
+
+![Image de l'ultrason utilisé](https://github.com/marc0bill/RobotMT/blob/master/ressourceWikiReadme/ultrasons-srf10.jpg)
 
 Cet ultrason marche comme le système des chauves-souris, il envoie un ultrason et mesure le temps pour avoir le retour de celui-ci. Puis grâce à ce retard et la vitesse de cet ultrason on peut déterminer la distance entre le capteur et l'obstacle.
 Il peut capter des distances très courtes jusqu'à 5 cm (ce qui est complémentaire avec l'infrarouge). En revanche celui-ci peut capter des obstacles se trouvant à + ou - 90 degrés autour de lui.
-
-![Image de l'ultrason utilisé](https://github.com/marc0bill/RobotMT/blob/master/ressourceWikiReadme/ultrasons-srf10.jpg)
 
 **2) Fonctionnement de la batterie**
