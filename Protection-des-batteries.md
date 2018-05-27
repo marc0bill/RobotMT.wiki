@@ -2,17 +2,24 @@
 
 Le robot MT utilise des batteries LiPo (Lithium Polymère).
 
-Avantages du LiPo : 
+Avantages du LiPo :
+-**Charge** : Comme les NiMh, on les charge à 1C, soit à l'ampérage qui correspond à leur capacité. Certaines batteries peuvent être chargées à 2C, voir plus.
+-**Décharge** : Les batteries LiPo ont une forte intensité de décharge car il n y a pas d’effet de PEUKERT  qui est lié à la résistance interne de la batterie; plus on décharge fort et plus la chute de tension est importante et fait atteindre le seuil de tension minimale critique plus rapidement.
+-**Le poids** : En effet, ces batteries sont démunies de tout emballage de métal qui alourdissait fortement les batteries au Nickel.
+-**Entretient** : Aucun effet mémoire donc  pas d'entretiens de décharge/charge. Par contre, il faut faire attention aux chocs. Il vaut mieux prendre des packs en coque rigide plutôt que des sticks.
 
 Inconvénients du LiPo :
+- Durée de vie limitée à quelques dizaines de cycles (50 à 100). 
+- Usure même si non utilisée.
+- Nécessite un chargeur spécifique avec équilibrage.
 
 Le robot dispose de 2 batteries placées en série. Ce sont des Lynxmontion 2800mAh 11,1V 3S1P 30C.
 Cela signifie que les batteries contiennent chacune 3 cellules en série. Nous avons donc un total de 6 cellules en série.
-
+![](http://blog.patrickmodelisme.com/public/images/Tuto_Lipo/xschema_3s1p.JPG.pagespeed.ic.O5HlPYiNix.webp)
 * La tension nominale d'une cellule est de 3,7V
 * Tension de destruction haute d'une cellule : 4,20V
 * Tension de destruction basse d'une cellule : 2,5V
-
+En dehors de cette plage de tension, on risque d’endommager les batteries. D’où l'intérêt du Monitoring des batteries.
 
 # Monitorer la tension aux bornes de chaque cellule des deux batteries
 
@@ -36,26 +43,30 @@ Ainsi nous avons choisi le relais T9GV1L14-5 de chez TE CONNECTIVITY car il rép
 
 Le Convertisseur Analogique-Numérique du dsPic33f est de type SAR (Successive Approximation Register).
 
+Le module ADC peut fonctionner dans deux modes : 
+•Mode 10-bit qui nous permet d’utiliser les 4-channel
+•Mode 12-bit  qui nous permet d’utiliser un seul channel ( single-channel ADC)
+
 ## Software
-
-### Single Channel
-
-=> Mode 12-bit  qui nous permet d’utiliser un seul channel ( single-channel ADC)
+=> On se place dans le mode 12-bit  qui nous permet d’utiliser un seul channel ( single-channel ADC)
 La fréquence de conversion peut atteindre 1.1 Msps avec 32 entrées analogiques( AN0-AN31) dont on utilisera que 6 entrées (AN0-AN5) pour pouvoir monitorer la tension aux bornes de chaque cellule des batteries LiPo.
 Pour un fonctionnement optimal, la conversion analogique numérique du module ADC du dsPIC33F a plusieurs « trigger source »  dont on configure le Timer 3 pour contrôler la conversion avec une période définit par le timer3. Pour les dispositifs sans DMA, le module ADC est connecté à un buffer de 16 bits (ADCxBUF0) où on récupère la valeur convertie.
 L’acquisition de la tension fournie par les batteries (idéalement de chaque cellule des batteries) se fait sur les entrées analogiques du dsPIC33F (AN0-AN5). Mais vu que la tension maximale qui peut être acceptée par le dspic33f est de 3.3 V, il faut donc réduire cette la tension acquise. Pour cela on peut mettre en place soit un simple pont diviseur, soit un amplificateur opérationnel.   
 
-### Multi Channel
-=>Mode 10-bit qui nous permet d’utiliser les 4-channel
-Dans un premier temps, on peut faire l’acquisition de la tension fournie par les batteries sur l’entrée analogique AN0 et faire la conversion analogique-numérique d’une manière permanente. Afin de ne pas décharger les batteries, il faut penser à faire la conversion chaque intervalle de temps d’une manière régulière. Pour ceci un Timer3 a été configuré pour trigger l’ADC.
-Ensuite, afin de contrôler l’équilibre de tension entre les 6 cellules et par conséquent optimiser la durée de vie, mais aussi pour des questions de sécurité, car un déséquilibre peut entrainer la surcharge d'un élément. Il y a là un vrai danger: dégazage d'hydrogène et risque d'inflammation spontané!
+### Multi-Conversion
+Dans un premier temps, on peut faire l’acquisition de la tension fournie par les batteries sur l’entrée analogique AN0 et faire la conversion analogique-numérique d’une manière permanente. Afin de ne pas décharger les batteries, il faut penser à faire la conversion chaque intervalle de temps d’une manière régulière. Pour ceci un Timer3 a été configuré pour trigger l’ADC chaque 0.83Sec.En effet, La fréquence du fonctionnement du dsPic est de : 
+Fcy = Fosc/2 =20 MHz  => Tcy = 50 ns. Le timer a été configuré avec un prescaler maximal de 256 et une valeur initiale minimale : 
+pres( 2^16 – Ti) =Fcy/Ft3  => Ft3 = Fcy/pres( 2^16 – Ti)
+Ft3= 1.19 Hz => 0.838Sec
+
+Ensuite, afin de contrôler l’équilibre de tension entre les 6 cellules et par conséquent optimiser la durée de vie, mais aussi pour des questions de sécurité, car un déséquilibre peut entraîner la surcharge d'un élément. Il y a là un vrai danger: dégazage d'hydrogène et risque d'inflammation spontané!
 Donc il faut faire l’acquisition de la tension aux bords de chaque cellule des batteries. A l’aide du dspic33f en configurant un seul channel CH0, on peut convertir la tension sur AN0 jusqu’à AN5 et récupérer les valeurs à partir de l’ISR de l’ADC sous forme d’un tableau. Ceci est pour pouvoir déterminer exactement laquelle des cellules est déséquilibrée et cause l'anomalie. 
 
 ### Power management
-La contrainte imposée par l’acquisition des tensions fournie par les batteries chaque intervalle de temps est la consommation de puissance et par conséquent le déchargement des batteries. Comme solution on peut envisager des modes de fonctionnement Low Power. A l’aide d’un Watchdog Timer (WDT) on peut diminuer la fréquence de conversion et prolonger l’intervalle de temps où l’ADC est off. 
-
-( ajouter ADC conversion in Sleep mode  low power)
-
+La contrainte imposée par l’acquisition des tensions fournie par les batteries chaque intervalle de temps est la consommation de puissance et par conséquent le déchargement des batteries. Comme solution on peut envisager des modes de fonctionnement Low Power. A l’aide d’un Watchdog Timer (WDT) on peut diminuer la fréquence de conversion et prolonger l’intervalle de temps où l’ADC est off de 0.83Sec jusqu'à 6.87Sec en configurant un prescaler de 128 et postscaler de 16.384. 
+Fcy=20Mhz =>Tcy=50ns
+T'/Tcy *1/128*1/16.384= 65517.42
+Dans ce cas, la valeur initiale imposée sera (65517)10 = (FFED)16.
 
 ## Hardware
 
