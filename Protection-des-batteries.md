@@ -73,7 +73,7 @@ Problème : cela consomme beaucoup trop !! Environ 64mA !!!
 Il faudrait donc mettre des relais en amont de chaque pont diviseur pour limiter cette consommation mais on se rend bien compte que cette solution n'est pas idéale (volumineux, couteux, rajoute de la complexité dans le routage des pistes).
 
 **Etape2 :**
-Comme on sait que le dsPIC33F contient une résistance interne d'environ 2kohms. On pourrait réaliser le pont diviseur de tension directement avec cette résistance. Ainsi de l'extérieur on ne verrait qu'une seule résistance de tirage. On arrive alors à diminuer la consommation par 8 !! On ne consomme plus que 8mA cependant **Param2 n'est plus respecté** ... Il faudrait réaliser des mesures pour voir si c'est réellement problématique.
+Comme on sait que le dsPIC33F contient une résistance interne d'environ 2kohms. On pourrait réaliser le pont diviseur de tension directement avec cette résistance. Ainsi de l'extérieur on ne verrait qu'une seule résistance de tirage. On arrive alors à diminuer la consommation par 8 !! On ne consomme plus que 8mA cependant **Param2 n'est plus respecté**... Il faudrait réaliser des mesures pour voir si c'est réellement problématique.
 
 Remarque : Aller voir le README (???) pour voir tous les détails des calculs qui ont menés aux résultats ci-dessus.
 
