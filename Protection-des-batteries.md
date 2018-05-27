@@ -3,12 +3,17 @@
 Le robot MT utilise des batteries LiPo (Lithium Polymère).
 
 Avantages du LiPo :
+
 -**Charge** : Comme les NiMh, on les charge à 1C, soit à l'ampérage qui correspond à leur capacité. Certaines batteries peuvent être chargées à 2C, voir plus.
+
 -**Décharge** : Les batteries LiPo ont une forte intensité de décharge car il n y a pas d’effet de PEUKERT  qui est lié à la résistance interne de la batterie; plus on décharge fort et plus la chute de tension est importante et fait atteindre le seuil de tension minimale critique plus rapidement.
+
 -**Le poids** : En effet, ces batteries sont démunies de tout emballage de métal qui alourdissait fortement les batteries au Nickel.
+
 -**Entretient** : Aucun effet mémoire donc  pas d'entretiens de décharge/charge. Par contre, il faut faire attention aux chocs. Il vaut mieux prendre des packs en coque rigide plutôt que des sticks.
 
 Inconvénients du LiPo :
+
 - Durée de vie limitée à quelques dizaines de cycles (50 à 100). 
 - Usure même si non utilisée.
 - Nécessite un chargeur spécifique avec équilibrage.
@@ -55,8 +60,11 @@ L’acquisition de la tension fournie par les batteries (idéalement de chaque c
 
 ### Multi-Conversion
 Dans un premier temps, on peut faire l’acquisition de la tension fournie par les batteries sur l’entrée analogique AN0 et faire la conversion analogique-numérique d’une manière permanente. Afin de ne pas décharger les batteries, il faut penser à faire la conversion chaque intervalle de temps d’une manière régulière. Pour ceci un Timer3 a été configuré pour trigger l’ADC chaque 0.83Sec.En effet, La fréquence du fonctionnement du dsPic est de : 
+
 Fcy = Fosc/2 =20 MHz  => Tcy = 50 ns. Le timer a été configuré avec un prescaler maximal de 256 et une valeur initiale minimale : 
+
 pres( 2^16 – Ti) =Fcy/Ft3  => Ft3 = Fcy/pres( 2^16 – Ti)
+
 Ft3= 1.19 Hz => 0.838Sec
 
 Ensuite, afin de contrôler l’équilibre de tension entre les 6 cellules et par conséquent optimiser la durée de vie, mais aussi pour des questions de sécurité, car un déséquilibre peut entraîner la surcharge d'un élément. Il y a là un vrai danger: dégazage d'hydrogène et risque d'inflammation spontané!
@@ -64,7 +72,9 @@ Donc il faut faire l’acquisition de la tension aux bords de chaque cellule des
 
 ### Power management
 La contrainte imposée par l’acquisition des tensions fournie par les batteries chaque intervalle de temps est la consommation de puissance et par conséquent le déchargement des batteries. Comme solution on peut envisager des modes de fonctionnement Low Power. A l’aide d’un Watchdog Timer (WDT) on peut diminuer la fréquence de conversion et prolonger l’intervalle de temps où l’ADC est off de 0.83Sec jusqu'à 6.87Sec en configurant un prescaler de 128 et postscaler de 16.384. 
+
 Fcy=20Mhz =>Tcy=50ns
+
 T'/Tcy *1/128*1/16.384= 65517.42
 Dans ce cas, la valeur initiale imposée sera (65517)10 = (FFED)16.
 
