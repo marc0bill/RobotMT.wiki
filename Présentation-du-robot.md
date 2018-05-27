@@ -25,7 +25,11 @@ ce capteur peut capter une distance allant de 1 à 5.5 mètres (distance relativ
 
 ![Image de l'ultrason utilisé](https://github.com/marc0bill/RobotMT/blob/master/ressourceWikiReadme/ultrasons-srf10.jpg)
 
-Cet ultrason marche comme le système des chauves-souris, il envoie un ultrason et mesure le temps pour avoir le retour de celui-ci. Puis grâce à ce retard et la vitesse de cet ultrason on peut déterminer la distance entre le capteur et l'obstacle.
-Il peut capter des distances très courtes jusqu'à 5 cm (ce qui est complémentaire avec l'infrarouge). En revanche celui-ci peut capter des obstacles se trouvant à + ou - 90 degrés autour de lui.
+Cet ultrason marche comme le système des chauves-souris, il envoie un ultrason et mesure le temps pour avoir le retour de celui-ci. Puis grâce à ce retard et la vitesse de cet ultrason on peut déterminer la distance entre le capteur et l'obstacle. 
+**Voici un schéma explicatif**
+
+![Schéma explicatif Ultrason](https://github.com/marc0bill/RobotMT/blob/master/ressourceWikiReadme/Sch%C3%A9mas%20explicatif%20ultrason.jpg)
+
+ce capteur n'est capable que de capter des distances très courtes jusqu'à 5 cm (ce qui est complémentaire avec l'infrarouge). En revanche celui-ci à une directivité moins restreinte, en effet il peut capter des obstacles se trouvant presque à + ou - 90 degrés autour de lui.
 
 **2) Fonctionnement de la batterie**
