@@ -14,8 +14,12 @@ Ce Robot est constitué de nombreux capteurs (Infrarouge, Ultrason). Il a la pos
 
 ![Photo de notre capteur infrarouge](https://github.com/marc0bill/RobotMT/blob/master/ressourceWikiReadme/IR_SHARP.jpg)
 
-Celui-ci envoi un faisceau infrarouge dans une direction bien précise, avec un angle prédéfini, de cette façon il peut connaitre la distance entre l'obstacle et le capteur.
-Il peut capter une distance entre 1 et 5.5 mètres (distance relativement longue), en revanche il peut capter un obstacle que dans une direction précise.
+Celui-ci envoi un faisceau infrarouge dans une direction bien précise, avec un angle prédéfini, de cette façon il peut connaitre la distance entre l'obstacle et le capteur. 
+**voici la l'explication avec un schémas**
+
+![schémas explicatif](https://github.com/marc0bill/RobotMT/blob/master/ressourceWikiReadme/sh%C3%A9mas%20explicatif.jpg)
+
+ce capteur peut capter une distance allant de 1 à 5.5 mètres (distance relativement élevée), en revanche il peut capter un obstacle que dans une direction précise.
 
 **Capteur Ultrason sfr 10**
 
