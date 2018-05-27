@@ -51,7 +51,7 @@ Dans un premier temps, on peut faire l’acquisition de la tension fournie par l
 Ensuite, afin de contrôler l’équilibre de tension entre les 6 cellules et par conséquent optimiser la durée de vie, mais aussi pour des questions de sécurité, car un déséquilibre peut entrainer la surcharge d'un élément. Il y a là un vrai danger: dégazage d'hydrogène et risque d'inflammation spontané!
 Donc il faut faire l’acquisition de la tension aux bords de chaque cellule des batteries. A l’aide du dspic33f en configurant un seul channel CH0, on peut convertir la tension sur AN0 jusqu’à AN5 et récupérer les valeurs à partir de l’ISR de l’ADC sous forme d’un tableau. Ceci est pour pouvoir déterminer exactement laquelle des cellules est déséquilibrée et cause l'anomalie. 
 
-###Power management
+### Power management
 La contrainte imposée par l’acquisition des tensions fournie par les batteries chaque intervalle de temps est la consommation de puissance et par conséquent le déchargement des batteries. Comme solution on peut envisager des modes de fonctionnement Low Power. A l’aide d’un Watchdog Timer (WDT) on peut diminuer la fréquence de conversion et prolonger l’intervalle de temps où l’ADC est off. 
 
 ( ajouter ADC conversion in Sleep mode  low power)
@@ -60,11 +60,22 @@ La contrainte imposée par l’acquisition des tensions fournie par les batterie
 ## Hardware
 
 Les entrées analogiques du dsPIC33F acceptent une tension maximale de 3,3V. Il existe deux solutions pour relever la tension de chaque cellules des batteries : 
-* Relever la tension aux bornes de chaque cellule => AOP
-* Relever la tension entre la borne + de chaque cellule et le ground => Pont diviseur
+* Sol1 : Relever la tension entre la borne + de chaque cellule et le ground => Ponts diviseurs
+* Sol2 : Relever la tension aux bornes de chaque cellule => AOP
 
-Explication du cheminement de pensée pour protéger les entrées analogiques du dsPIC qui n'acceptent que 3,3V...
+Nous avons commencé par étudier la Sol2 car c'est celle qui est la plus simple à mettre en oeuvre. Mais il y a cependant deux paramètres à prendre en compte : 
+* Param1 : La résistance interne des entrées analogiques : nous l'avons estimée à environ 2kohms et vérifiée avec la littérature.
+* Param2 : L'impédance équivalente vue par les entrées analogiques : la datassent recommande 200ohms **maximum** !
 
+**Etape1 :**
+Ainsi nous avons dimensionné  6 ponts diviseurs de tension en respectant les paramètres ci-dessus.
+Problème : cela consomme beaucoup trop !! Environ 64mA !!!
+Il faudrait donc mettre des relais en amont de chaque pont diviseur pour limiter cette consommation mais on se rend bien compte que cette solution n'est pas idéale (volumineux, couteux, rajoute de la complexité dans le routage des pistes).
+
+**Etape2 :**
+Comme on sait que le dsPIC33F contient une résistance interne d'environ 2kohms. On pourrait réaliser le pont diviseur de tension directement avec cette résistance. Ainsi de l'extérieur on ne verrait qu'une seule résistance de tirage. On arrive alors à diminuer la consommation par 8 !! On ne consomme plus que 8mA cependant **Param2 n'est plus respecté** ... Il faudrait réaliser des mesures pour voir si c'est réellement problématique.
+
+Remarque : Aller voir le README (???) pour voir tous les détails des calculs qui ont menés aux résultats ci-dessus.
 
 # Communication avec unité mère
 Comment envoyer un signal d'alerte à l'unité mère en utilisant le bus ECAN ?
