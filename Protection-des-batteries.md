@@ -69,7 +69,7 @@ Ft3= 1.19 Hz => 0.838Sec
 
 Ensuite, afin de contrôler l’équilibre de tension entre les 6 cellules et par conséquent optimiser la durée de vie, mais aussi pour des questions de sécurité, car un déséquilibre peut entraîner la surcharge d'un élément. Il y a là un vrai danger: dégazage d'hydrogène et risque d'inflammation spontané!
 Donc il faut faire l’acquisition de la tension aux bords de chaque cellule des batteries. A l’aide du dspic33f en configurant un seul channel CH0, on peut convertir la tension sur AN0 jusqu’à AN5 et récupérer les valeurs à partir de l’ISR de l’ADC sous forme d’un tableau. Ceci est pour pouvoir déterminer exactement laquelle des cellules est déséquilibrée et cause l'anomalie. 
-
+![](file:///C:/Users/HP_Admin/Desktop/1%20V%20et1.46.PNG)
 ### Power management
 La contrainte imposée par l’acquisition des tensions fournie par les batteries chaque intervalle de temps est la consommation de puissance et par conséquent le déchargement des batteries. Comme solution on peut envisager des modes de fonctionnement Low Power. A l’aide d’un Watchdog Timer (WDT) on peut diminuer la fréquence de conversion et prolonger l’intervalle de temps où l’ADC est off de 0.83Sec jusqu'à 6.87Sec en configurant un prescaler de 128 et postscaler de 16.384. 
 
