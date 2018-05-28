@@ -1,4 +1,4 @@
-Ce Wiki s'adresse directement a tout les futurs utilisateurs de la programmation du bus eCAN. Ce tutoriel permet ainsi d'ajouter des messages provenant d'une node N quelconque et de lui attribuer une adresse souhaitée dans la carte mere (node 1). En complement avec la datasheet du Pic18F2331, ce tutoriel vous permettra de mieux commencer votre projet sur le Bus eCAN. Bonne lecture.
+Ce Wiki s'adresse directement a tout les futurs utilisateurs de la programmation du bus eCAN. Ce tutoriel permet ainsi d'ajouter des messages provenant d'une node N quelconque et de lui attribuer une adresse souhaitée dans la carte mère (node 1). En complément avec la datasheet du Pic18F2331, ce tutoriel vous permettra de mieux commencer votre projet sur le Bus eCAN. Bonne lecture.
 
 # Partie CAN (Controller Area Network)
 
@@ -14,9 +14,9 @@ Pour sélectionner les messages que l'on veut écouter, il suffit de savoir quel
 
 ![capture d ecran 2018-05-25 a 22 32 01](https://user-images.githubusercontent.com/37216602/40565120-914f95ec-606b-11e8-8b1c-dccac8deccdf.png)
 
-## Comment sélectionner l'adresse ou l'on souhaite recevoir le message dans la carte mere?
+## Comment sélectionner l'adresse ou l'on souhaite recevoir le message dans la carte mère?
 
-Pour sélectionner l'adresse ou l'on souhaite recevoir le message dans la carte mere il faut se déplacer dans la partie node.h
+Pour sélectionner l'adresse ou l'on souhaite recevoir le message dans la carte mère il faut se déplacer dans la partie node.h
 
 ![capture d ecran 2018-05-25 a 21 11 18](https://user-images.githubusercontent.com/37216602/40565848-6f3679be-606e-11e8-9395-26d86a623881.png)
 
@@ -24,15 +24,15 @@ Dans cette partie, il faut définir un "SIDn" et "EIDn" dans la node ou l'on sou
 Dans la node depuis laquelle on souhaite envoyer un message vers la node 1 (nodeIR dans notre cas), il est nécessaire d'écrire "TXSIDn" et le "TXEIDn" avec la meme adresse que celle dans la node 1.
 Attention: Il est nécessaire de changer le "#define Noden" tout en haut du programme node.h afin de lancer le programme dans la node qui écoute puis également dans la node qui envoie le message.
 
-## Comment changer le contenu du message que l'on souhaite envoyer vers la carte mere? 
+## Comment changer le contenu du message que l'on souhaite envoyer vers la carte mère? 
 
-Pour changer le contenu du message que l'on souhaite vers la carte mere, rien de plus simple. Dirigez vous dans la partie main.c et plus précisément dans le "ifdef Noden" avec n le numero de la node d'ou provient le message. Puis il suffit de modifier les valeurs de data[0],data[1],data[2],data[3]. Les valeurs prises par ces derniers peuvent être des constantes ou des variables resultant d'un capteur quelconque (pour avoir une information sur la distance avant un obstacle ou sur la temperature environnante du robot par exemple)
+Pour changer le contenu du message que l'on souhaite vers la carte mère, rien de plus simple. Dirigez vous dans la partie main.c et plus précisément dans le "ifdef Noden" avec n le numéro de la node d'ou provient le message. Puis il suffit de modifier les valeurs de data[0],data[1],data[2],data[3]. Les valeurs prises par ces derniers peuvent être des constantes ou des variables résultant d'un capteur quelconque (pour avoir une information sur la distance avant un obstacle ou sur la température environnante du robot par exemple)
 
 ![capture d ecran 2018-05-25 a 23 20 51](https://user-images.githubusercontent.com/37216602/40566748-6d6a5ea8-6072-11e8-95b1-93bc94d5705f.png)
 
-## Comment ajouter et envoyer un message provenant d'une nouvelle node vers une unite mere (exemple sur une node 3)?
+## Comment ajouter et envoyer un message provenant d'une nouvelle node vers une unité mere (exemple sur une node 3)?
 
-1)Pour ajouter et envoyer un message d'une nouvelle node, il faut attribuer l'adresse ou l'on va envoyer le message dans l'unite mere dans node.h comme ceci:
+1)Pour ajouter et envoyer un message d'une nouvelle node, il faut attribuer l'adresse ou l'on va envoyer le message dans l'unité mère dans node.h comme ceci:
 
 ![capture d ecran 2018-05-26 a 00 00 29](https://user-images.githubusercontent.com/37216602/40568099-cb870008-6078-11e8-9090-290c4db8d147.png)
 
@@ -53,11 +53,11 @@ Attention a bien mettre TXSID3 et TXEID3 aux memes adresses respectives de SID3 
 
 4) Enfin on paramètre les filtres et on autorise les filtres en question en allant dans Ecan1drv.c fonction ECAN1RxFiltersConfig
 
-On ajoute d'abord un CiRXFnSID et C1RXFnEID (avec n entre 1 et 15) pour la node 3 (8 dans notre cas) comme dans le style des autres nodes qui parlent. Ces deux lignes de codes permettent de parametrer les Registres d'identification standard du filtre d'acceptation 
+On ajoute d'abord un CiRXFnSID et C1RXFnEID (avec n entre 1 et 15) pour la node 3 (8 dans notre cas) comme dans le style des autres nodes qui parlent. Ces deux lignes de codes permettent de paramétrer les Registres d'identification standard du filtre d'acceptation 
 
 ![capture d ecran 2018-05-26 a 00 36 11](https://user-images.githubusercontent.com/37216602/40568769-dd87b8ca-607c-11e8-922a-9adf2e05aea2.png)
 
-Puis on paramètre le registre de selection du masque pour le filtre n (8 dans notre cas) et on lui attribue le mask 0 (car c'est le seul qui est deja paramétré dans le code quelques lignes au dessus) :
+Puis on paramètre le registre de sélection du masque pour le filtre n (8 dans notre cas) et on lui attribue le mask 0 (car c'est le seul qui est deja paramétré dans le code quelques lignes au dessus) :
  C1FMSKSEL2bits.F8MSK = 0x0;
 
 Toujours pour le filtre n(8 dans notre cas) il faut configurer le RXbuffer qui recevra le filtre (on choisira le RXbuffer1 => 0x1):
@@ -79,8 +79,8 @@ Description:
 Comme on peut observer sur ce code, nous affichons le message sur 7 Bytes:
 
 1. Un décalage du TXSID propre a chaque message provenant des nodes qui constitue l'identifiant du message (583. pour une node comprenant un capteur d'ultrason, 519. pour notre node 3 qui affiche une constante 3 et 579. pour une node comprenant un capteur infrarouge)
-2. Un décalage du TXEID propre a chaque message provenant des nodes (nous avons decide de garder le meme) 
-3. La data qui comporte le contenue du message ( 583. envoie une distance en cm. 519. envoie 3 et 579. envoie une distance en mm)
+2. Un décalage du TXEID propre a chaque message provenant des nodes (nous avons decidé de garder le meme) 
+3. La data qui comporte le contenu du message ( 583. envoie une distance en cm. 519. envoie 3 et 579. envoie une distance en mm)
 
 
 Note: Les priorités des messages sont automatiquement gérées (notion d'arbitrage). Je vous invite a lire la partie Bus eCAN pour avoir plus d'information dessus.
