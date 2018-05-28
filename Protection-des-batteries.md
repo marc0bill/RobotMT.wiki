@@ -24,6 +24,7 @@ Cela signifie que les batteries contiennent chacune 3 cellules en série. Nous a
 * La tension nominale d'une cellule est de 3,7V
 * Tension de destruction haute d'une cellule : 4,20V
 * Tension de destruction basse d'une cellule : 2,5V
+
 En dehors de cette plage de tension, on risque d’endommager les batteries. D’où l'intérêt du Monitoring des batteries.
 
 # Monitorer la tension aux bornes de chaque cellule des deux batteries
@@ -49,7 +50,9 @@ Ainsi nous avons choisi le relais T9GV1L14-5 de chez TE CONNECTIVITY car il rép
 Le Convertisseur Analogique-Numérique du dsPic33f est de type SAR (Successive Approximation Register).
 
 Le module ADC peut fonctionner dans deux modes : 
+
 •Mode 10-bit qui nous permet d’utiliser les 4-channel
+
 •Mode 12-bit  qui nous permet d’utiliser un seul channel ( single-channel ADC)
 
 ## Software
@@ -63,13 +66,22 @@ Dans un premier temps, on peut faire l’acquisition de la tension fournie par l
 
 Fcy = Fosc/2 =20 MHz  => Tcy = 50 ns. Le timer a été configuré avec un prescaler maximal de 256 et une valeur initiale minimale : 
 
-pres( 2^16 – Ti) =Fcy/Ft3  => Ft3 = Fcy/pres( 2^16 – Ti)
+![eq](https://user-images.githubusercontent.com/37216645/40586920-ed2d7d44-61c8-11e8-95df-066e265c4543.PNG)
 
-Ft3= 1.19 Hz => 0.838Sec
+
+Par exemple la conversion de la tension 2.5V, à l'adresse 0x300 qui correspond au buffer ADC1BUF0: 
+
+![download](https://user-images.githubusercontent.com/37216645/40586678-cfb6861e-61c5-11e8-800a-0acb6267835b.jpg)
+
+En effet, la tension full scale est de 3.3V: ![adc](https://user-images.githubusercontent.com/37216645/40586796-6b70938c-61c7-11e8-8992-9db6d4593da1.PNG)
+Donc : ![exmpl](https://user-images.githubusercontent.com/37216645/40586863-2df21b4c-61c8-11e8-81c4-a651443fcbe7.PNG)
 
 Ensuite, afin de contrôler l’équilibre de tension entre les 6 cellules et par conséquent optimiser la durée de vie, mais aussi pour des questions de sécurité, car un déséquilibre peut entraîner la surcharge d'un élément. Il y a là un vrai danger: dégazage d'hydrogène et risque d'inflammation spontané!
 Donc il faut faire l’acquisition de la tension aux bords de chaque cellule des batteries. A l’aide du dspic33f en configurant un seul channel CH0, on peut convertir la tension sur AN0 jusqu’à AN5 et récupérer les valeurs à partir de l’ISR de l’ADC sous forme d’un tableau. Ceci est pour pouvoir déterminer exactement laquelle des cellules est déséquilibrée et cause l'anomalie. 
-![](file:///C:/Users/HP_Admin/Desktop/1%20V%20et1.46.PNG)
+
+Par exemple si on met sur AN0 et AN1 des tensions de 3.3V et 1.5V respectivement on obtient les résultats suivants:
+![1 v et1 46](https://user-images.githubusercontent.com/37216645/40586480-d5b90382-61c2-11e8-8b8c-eb68c02acc74.PNG)
+
 ### Power management
 La contrainte imposée par l’acquisition des tensions fournie par les batteries chaque intervalle de temps est la consommation de puissance et par conséquent le déchargement des batteries. Comme solution on peut envisager des modes de fonctionnement Low Power. A l’aide d’un Watchdog Timer (WDT) on peut diminuer la fréquence de conversion et prolonger l’intervalle de temps où l’ADC est off de 0.83Sec jusqu'à 6.87Sec en configurant un prescaler de 128 et postscaler de 16.384. 
 
@@ -99,8 +111,9 @@ Comme on sait que le dsPIC33F contient une résistance interne d'environ 2kohms.
 **Etape3 :**
 Utiliser le circuit de power management de chez TI (bq76PL536-Q1) fait pour le contrôle des tensions d'une batterie jusqu'à 6 cellules. Il réalise l'abaissement des tensions, la conversion analog/num, et on peut même lui raccorder un capteur de température. Il devra communiquer avec le dsPIC33F avec le protocole SPI pour pouvoir traiter les défaillances. Cela semble être une solution compacte et efficace qu'il nous reste à tester.
 
-**Remarque :** Aller voir le fichier excel pour voir tous les détails des calculs qui ont menés aux résultats ci-dessus.
+**Remarque :** Aller voir le README (???) pour voir tous les détails des calculs qui ont menés aux résultats ci-dessus.
 
 # Communication avec unité mère
 Comment envoyer un signal d'alerte à l'unité mère en utilisant le bus ECAN ?
-Pour pouvoir protéger les batteries Lipo, on envoie les informations des tensions sur le bus eCAN du robot ainsi qu’un signal d’alerte d’un disfonctionnement ...
+
+Pour pouvoir protéger les batteries Lipo, on envoie les informations des tensions sur le bus eCAN du robot ainsi qu’un signal d’alerte d’un disfonctionnement lorsqu'il y a un déséquilibre de tension dans les batteries ou non respect de leurs plage de fonctionnement ( l'anomalie est indiquée à travers un signal lumineux).
