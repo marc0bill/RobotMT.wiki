@@ -14,9 +14,9 @@ Ce Robot est constitué de nombreux capteurs (Infrarouge, Ultrason). Il a la pos
 
 ![Photo de notre capteur infrarouge](https://github.com/marc0bill/RobotMT/blob/master/ressourceWikiReadme/IR_SHARP.jpg)
 
-Celui-ci envoi un faisceau infrarouge dans une direction bien précise, avec un angle prédéfini, de cette façon il peut connaitre la distance entre l'obstacle et le capteur. 
+Le capteur Infrarouge IR Sharp envoie un faisceau infrarouge dans une direction bien précise, avec un angle prédéfini, de cette façon il peut connaitre la distance entre l'obstacle et le capteur. 
 
-**voici son schéma explicatif**
+**Schéma explicatif**
 
 ![schémas explicatif](https://github.com/marc0bill/RobotMT/blob/master/ressourceWikiReadme/sh%C3%A9mas%20explicatif.jpg)
 
@@ -28,7 +28,7 @@ Ce capteur a la possibilité de distinguer des distances allant de 1 à 5.5 mèt
 
 Cet ultrason est doté de 2 cellules ultrason, le module OEM "MSU10" repose sur le principe de fonctionnement des "sonars" comme les chauves-souris. Sur sollicitation de votre microcontrôleur le modue OEM "MSU10" générera des salves d'émission sur sa cellule émettrice ultrason avant de se mettre en réception pour capter le retour de l'écho et en déduire la distance de l'obstacle. le retard entre l'émission et la réception ainsi que la vitesse de cet ultrason nous donne toutes les clefs pour déterminer la distance entre le capteur et l'obstacle. La communication entre votre microcontrôleur et le module OEM "MSU10" pourra se faire via une liaison I2C.
 
-**Voici un schéma explicatif**
+**Schéma explicatif**
 
 ![Schéma explicatif Ultrason](https://github.com/marc0bill/RobotMT/blob/master/ressourceWikiReadme/Sch%C3%A9mas%20explicatif%20ultrason.jpg)
 
