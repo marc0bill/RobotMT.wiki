@@ -15,21 +15,29 @@ Ce Robot est constitué de nombreux capteurs (Infrarouge, Ultrason). Il a la pos
 ![Photo de notre capteur infrarouge](https://github.com/marc0bill/RobotMT/blob/master/ressourceWikiReadme/IR_SHARP.jpg)
 
 Celui-ci envoi un faisceau infrarouge dans une direction bien précise, avec un angle prédéfini, de cette façon il peut connaitre la distance entre l'obstacle et le capteur. 
-**voici la l'explication avec un schémas**
+
+**voici son schéma explicatif**
 
 ![schémas explicatif](https://github.com/marc0bill/RobotMT/blob/master/ressourceWikiReadme/sh%C3%A9mas%20explicatif.jpg)
 
-ce capteur peut capter une distance allant de 1 à 5.5 mètres (distance relativement élevée), en revanche il peut capter un obstacle que dans une direction précise.
+Ce capteur a la possibilité de distinguer des distances allant de 1 à 5.5 mètres (distance relativement élevée), en revanche il peut capter un obstacle que dans une direction précise.
 
-**Capteur Ultrason sfr 10**
+**Capteur Ultrason module OEM, MSU10**
 
 ![Image de l'ultrason utilisé](https://github.com/marc0bill/RobotMT/blob/master/ressourceWikiReadme/ultrasons-srf10.jpg)
 
-Cet ultrason marche comme le système des chauves-souris, il envoie un ultrason et mesure le temps pour avoir le retour de celui-ci. Puis grâce à ce retard et la vitesse de cet ultrason on peut déterminer la distance entre le capteur et l'obstacle. 
+Cet ultrason est doté de 2 cellules ultrason, le module OEM "MSU10" repose sur le principe de fonctionnement des "sonars" comme les chauves-souris. Sur sollicitation de votre microcontrôleur le modue OEM "MSU10" générera des salves d'émission sur sa cellule émettrice ultrason avant de se mettre en réception pour capter le retour de l'écho et en déduire la distance de l'obstacle. le retard entre l'émission et la réception ainsi que la vitesse de cet ultrason nous donne toutes les clefs pour déterminer la distance entre le capteur et l'obstacle. La communication entre votre microcontrôleur et le module OEM "MSU10" pourra se faire via une liaison I2C.
+
 **Voici un schéma explicatif**
 
 ![Schéma explicatif Ultrason](https://github.com/marc0bill/RobotMT/blob/master/ressourceWikiReadme/Sch%C3%A9mas%20explicatif%20ultrason.jpg)
 
-ce capteur n'est capable que de capter des distances très courtes jusqu'à 5 cm (ce qui est complémentaire avec l'infrarouge). En revanche celui-ci à une directivité moins restreinte, en effet il peut capter des obstacles se trouvant presque à + ou - 90 degrés autour de lui.
+Ce capteur est capable de déterminer la distances (3 cm jusqu'à 6 cm max) qui le sépare d'un obstacle se présentant devant lui. En revanche celui-ci à une directivité moins restreinte, en effet son lobe horizontal de détection est de l'ordre de 72° env. Un point négatif en revanche, est que ce module ne capte que les obstacles plat (comme un mur), il ne pourra donc pas capter des petits objets. Il est donc déconseillé d'utiliser ce capteur comme capteur d'approche ou de sécurité.
+
+**Diagramme de directivité du module OEM "MSU10"**
+
+![](https://github.com/marc0bill/RobotMT/blob/master/ressourceWikiReadme/diagramme_directivit%C3%A9_US.PNG)
+
+Pour conclure sur ces capteurs, On peut dire que le capteur Ultrason et l'Infrarouge sont complémentaire. En effet l'Ultrason détecte des petites distances mais avec une large directivité en revanche l'Infrarouge lui peut capter de plus grandes distances, mais avec une directivité très restreinte.
 
 **2) Fonctionnement de la batterie**
