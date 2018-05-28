@@ -39,5 +39,3 @@ Ce capteur est capable de déterminer la distances (3 cm jusqu'à 6 cm max) qui 
 ![](https://github.com/marc0bill/RobotMT/blob/master/ressourceWikiReadme/diagramme_directivit%C3%A9_US.PNG)
 
 Pour conclure sur ces capteurs, On peut dire que le capteur Ultrason et l'Infrarouge sont complémentaire. En effet l'Ultrason détecte des petites distances mais avec une large directivité en revanche l'Infrarouge lui peut capter de plus grandes distances, mais avec une directivité très restreinte.
-
-### Fonctionnement de la batterie
