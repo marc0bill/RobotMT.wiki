@@ -2,7 +2,8 @@
 
 Pour pouvoir monitorer la tension des batteries, nous devons créer une carte d’alimentation en s’appuyant sur une carte déjà conçue. Cette carte était composée d'un relais pouvant couper l'alimentation d'une ligne 5V-3A et d'une ligne 22V servant à alimenter les moteurs des roues du robot. Vous trouverez ci-dessous le schéma électrique fait sous Eagle de cette carte d'alimentation
 
-<img width="946" alt="capture d ecran 2018-05-25 a 15 06 07" src="https://user-images.githubusercontent.com/37216929/40562544-ae82fcd0-6061-11e8-81ce-d582c822a5dc.png">
+<img width="924" alt="capture d ecran 2018-05-28 a 19 52 23" src="https://user-images.githubusercontent.com/37216929/40625114-b5b78a56-62b0-11e8-8b61-0ea501cff83c.png">
+
 
 ## Nouvelle carte d'alimentation (ajout d'un traitement numérique)
 
