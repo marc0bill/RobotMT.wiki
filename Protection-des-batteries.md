@@ -4,7 +4,7 @@ Le robot MT utilise des batteries LiPo (Lithium Polymère).
 
 Avantages du LiPo :
 
--**Charge** : Comme les NiMh, on les charge à 1C, soit à l'ampérage qui correspond à leur capacité. Certaines batteries peuvent être chargées à 2C, voir plus.
+-**Charge** : Comme les NiMh, on les charge à 1C, soit à l'ampérage qui correspond à leur capacité. 
 
 -**Décharge** : Les batteries LiPo ont une forte intensité de décharge car il n y a pas d’effet de PEUKERT  qui est lié à la résistance interne de la batterie; plus on décharge fort et plus la chute de tension est importante et fait atteindre le seuil de tension minimale critique plus rapidement.
 
