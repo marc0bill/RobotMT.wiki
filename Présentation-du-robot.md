@@ -33,6 +33,8 @@ Cet ultrason est doté de 2 cellules ultrason, le module OEM "MSU10" repose sur 
 
 ![Schéma explicatif Ultrason](https://github.com/marc0bill/RobotMT/blob/master/ressourceWikiReadme/Sch%C3%A9mas%20explicatif%20ultrason.jpg)
 
+![](https://github.com/marc0bill/RobotMT/blob/master/ressourceWikiReadme/sh%C3%A9mas%20explicatif.jpg)
+
 Ce capteur est capable de déterminer la distances (3 cm jusqu'à 6 cm max) qui le sépare d'un obstacle se présentant devant lui. En revanche celui-ci à une directivité moins restreinte, en effet son lobe horizontal de détection est de l'ordre de 72° env. Un point négatif en revanche, est que ce module ne capte que les obstacles plat (comme un mur), il ne pourra donc pas capter des petits objets. Il est donc déconseillé d'utiliser ce capteur comme capteur d'approche ou de sécurité.
 
 **Diagramme de directivité du module OEM "MSU10"**
