@@ -111,7 +111,7 @@ Comme on sait que le dsPIC33F contient une résistance interne d'environ 2kohms.
 **Etape3 :**
 Utiliser le circuit de power management de chez TI (bq76PL536-Q1) fait pour le contrôle des tensions d'une batterie jusqu'à 6 cellules. Il réalise l'abaissement des tensions, la conversion analog/num, et on peut même lui raccorder un capteur de température. Il devra communiquer avec le dsPIC33F avec le protocole SPI pour pouvoir traiter les défaillances. Cela semble être une solution compacte et efficace qu'il nous reste à tester.
 
-**Remarque :** Aller voir le README (???) pour voir tous les détails des calculs qui ont menés aux résultats ci-dessus.
+**Remarque :** Aller voir le fichier excel dans carte/alimentation pour voir tous les détails des calculs qui ont menés aux résultats ci-dessus.
 
 # Communication avec unité mère
 Comment envoyer un signal d'alerte à l'unité mère en utilisant le bus ECAN ?
