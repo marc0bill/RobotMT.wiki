@@ -96,7 +96,7 @@ Les entrées analogiques du dsPIC33F acceptent une tension maximale de 3,3V. Il 
 * Sol1 : Relever la tension entre la borne + de chaque cellule et le ground => Ponts diviseurs
 * Sol2 : Relever la tension aux bornes de chaque cellule => AOP
 
-Nous avons commencé par étudier la Sol2 car c'est celle qui est la plus simple à mettre en oeuvre. Mais il y a cependant deux paramètres à prendre en compte : 
+Nous avons commencé par étudier la Sol1 car c'est celle qui est la plus simple à mettre en oeuvre. Mais il y a cependant deux paramètres à prendre en compte : 
 * Param1 : La résistance interne des entrées analogiques : nous l'avons estimée à environ 2kohms et vérifiée avec la littérature.
 * Param2 : L'impédance équivalente vue par les entrées analogiques : la datassent recommande 200ohms **maximum** !
 
