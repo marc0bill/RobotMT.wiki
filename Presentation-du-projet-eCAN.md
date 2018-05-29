@@ -4,7 +4,7 @@ La communication entre ces nodes se fera via bus eCAN (présentée dans un autre
 Un travail en parallèle sera réalisé sur la conception d'une interface avec Python afin d'afficher autrement nos données envoyées. 
 
 Voici la description du premier type de carte. Dans notre projet, cette carte est surtout utilisée comme unité mere dans notre projet. On l'utilisera également pour créer un message provenant d'une troisième source (il a en effet deux connecteurs pour le bus CAN donc il permet de connecter davantage de node ensemble). 
-La programmation de cette carte se fait sur un microcontroleur dspic18f2331.
+La programmation de cette carte se fait sur un microcontroleur dsPIC33FJ128MC804.
 Commme autres modules important, Il y'a un MCP2551 CAN Transceiver qui permet de réaliser l'interface entre la couche physique du bus et le contrôleur du protocole et un FT232RL qui permet de réaliser l'interface USB/UART.
 Autre Modules: 
 1. Module Conversion DC/DC 5V/3,3V
