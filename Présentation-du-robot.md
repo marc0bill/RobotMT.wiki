@@ -14,11 +14,12 @@ Ce Robot est constitué de nombreux capteurs (Infrarouge, Ultrason). Il a la pos
 
 ![Photo de notre capteur infrarouge](https://github.com/marc0bill/RobotMT/blob/master/ressourceWikiReadme/IR_SHARP.jpg)
 
-Le capteur Infrarouge IR Sharp envoie un faisceau infrarouge dans une direction bien précise, avec un angle prédéfini, de cette façon il peut connaitre la distance entre l'obstacle et le capteur. 
+Le capteur Infrarouge IR Sharp envoie un faisceau infrarouge dans une direction bien précise, avec un angle prédéfini.
+Le faisceau va être réfléchis sur l'obstacle puis va revenir sur le capteur infrarouge. La distance entre le point d'émission et le point de réception va être proportionnel à la distance entre le capteur et l'obstacle (le faisceau reçu est proche du faisceau émis -> obstacle proche ; faisceau reçu éloigné du faisceau émetteur -> obstacle loin. Si aucun faisceau n'est détecté dans la cellule de réception c'est soit que l'obstacle est trop loin soit qu'il est trop proche (le faisceau retour tombe exactement entre les deux cellules) soit qu'il n'y a tout simplement pas d'obstacle.
 
 **Schéma explicatif**
 
-![schémas explicatif](https://github.com/marc0bill/RobotMT/blob/master/ressourceWikiReadme/sh%C3%A9mas%20explicatif.jpg)
+![](https://github.com/marc0bill/RobotMT/blob/master/ressourceWikiReadme/Sch%C3%A9mas%20explicatif%20infrarouge.jpg)
 
 Ce capteur a la possibilité de distinguer des distances allant de 1 à 5.5 mètres (distance relativement élevée), en revanche il peut capter un obstacle que dans une direction précise.
 
