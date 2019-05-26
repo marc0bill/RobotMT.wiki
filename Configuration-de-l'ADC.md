@@ -1,0 +1,1 @@
+### **********Cet article décrit les paramètres nécessaires pour configurer l'ADC du dSPIC33 afin de récupérer les données de la consommation de l'énergie électrique ainsi que la température des batteries.**********
